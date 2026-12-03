@@ -1,0 +1,47 @@
+# Quartus compilation databases and output directories
+db/
+incremental_db/
+output_files/
+simulation/
+timing/
+greybox_tmp/
+hc_output/
+.qsys_edit/
+
+# Programming and binary files
+*.sof
+*.pof
+*.jic
+*.rbf
+*.jam
+*.jbc
+*.ekp
+
+# Reports, logs, and temporary summaries
+*.rpt
+*.summary
+*.smsg
+*.done
+*.pin
+*.jdi
+*.eqn
+*.sld
+*.qws
+*.bak
+*.orig
+*.qar
+*.qarlog
+PLLJ_PLLSPE_INFO.txt
+c5_pin_model_dump.txt
+
+# Simulation artifacts (ModelSim / Questa)
+transcript
+vsim.wlf
+modelsim.ini
+work/
+*.vcd
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*~

@@ -1,0 +1,12 @@
+period_ns,architecture,corner_report,check,clock,slack_ns,fmax_mhz,restricted_fmax_mhz
+30,A1,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.59,18.59
+30,A1,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,-23.805,,
+30,A1,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.343,,
+30,A1,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+30,A1,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.77,20.77
+30,A1,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,-18.141,,
+30,A1,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+30,A1,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+30,A1,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,-0.178,,
+30,A1,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.178,,
+30,A1,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,

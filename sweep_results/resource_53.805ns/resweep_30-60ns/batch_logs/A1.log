@@ -1,0 +1,1909 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 22.1std.0 Build 915 10/25/2022 SC Lite Edition
+    Info: Copyright (C) 2022  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Thu Dec  3 20:34:50 2026
+Info: Command: quartus_sta -t sweep_timequest.tcl 30.0 30.5 31.0 31.5 32.0 32.5 33.0 33.5 34.0 34.5 35.0 35.5 36.0 36.5 37.0 37.5 38.0 38.5 39.0 39.5 40.0 40.5 41.0 41.5 42.0 42.5 43.0 43.5 44.0 44.5 45.0 45.5 46.0 46.5 47.0 47.5 48.0 48.5 49.0 49.5 50.0 50.5 51.0 51.5 52.0 52.5 53.0 53.5 54.0 54.5 55.0 55.5 56.0 56.5 57.0 57.5 58.0 58.5 59.0 59.5 60.0 54.264 54.265 54.266 56.107 56.108 56.109
+Info: Quartus(args): 30.0 30.5 31.0 31.5 32.0 32.5 33.0 33.5 34.0 34.5 35.0 35.5 36.0 36.5 37.0 37.5 38.0 38.5 39.0 39.5 40.0 40.5 41.0 41.5 42.0 42.5 43.0 43.5 44.0 44.5 45.0 45.5 46.0 46.5 47.0 47.5 48.0 48.5 49.0 49.5 50.0 50.5 51.0 51.5 52.0 52.5 53.0 53.5 54.0 54.5 55.0 55.5 56.0 56.5 57.0 57.5 58.0 58.5 59.0 59.5 60.0 54.264 54.265 54.266 56.107 56.108 56.109
+Info (293032): Detected changes in source files.
+    Info (293027): Source file: C:/MORA_ACADEMICS/SEM_5/EN3021 DSD/Integer_multiplier_final/uart_mult_package/sweep_results/resource_53.805ns/resweep_30-60ns/timequest_q9orldt9/A1/integer_multiplier_uart.sdc has changed.
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 10 of the 10 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+SAMPLE 30.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -26.108 -878.263
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 30.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -25.608 -844.552
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 31.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -25.108 -812.048
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 31.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -24.608 -780.048
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 32.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -24.108 -748.569
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 32.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -23.608 -717.569
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 33.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -23.108 -686.906
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 33.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -22.608 -656.906
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 34.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -22.108 -626.906
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 34.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -21.608 -597.660
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 35.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -21.108 -569.640
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 35.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -20.608 -542.292
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 36.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -20.108 -515.509
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 36.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -19.608 -489.467
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 37.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -19.108 -463.892
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 37.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -18.608 -439.601
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 38.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -18.108 -415.601
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 38.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -17.608 -392.368
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 39.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -17.108 -369.950
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 39.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -16.608 -348.377
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 40.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -16.108 -327.225
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 40.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -15.608 -307.060
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 41.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -15.108 -287.069
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 41.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -14.608 -267.927
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 42.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -14.108 -248.927
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 42.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -13.608 -230.577
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 43.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -13.108 -212.864
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 43.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -12.608 -196.039
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 44.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -12.108 -179.882
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 44.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -11.608 -164.592
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 45.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -11.108 -150.071
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 45.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -10.608 -136.256
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 46.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -10.108 -122.937
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 46.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -9.608 -110.017
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 47.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -9.108 -97.982
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 47.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -8.608 -86.847
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 48.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -8.108 -76.331
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 48.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -7.608 -66.331
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 49.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -7.108 -56.605
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 49.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -6.608 -48.197
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 50.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -6.108 -40.469
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 50.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -5.608 -33.633
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 51.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -5.108 -27.402
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 51.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -4.608 -21.598
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 52.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -4.108 -16.598
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 52.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -3.608 -12.513
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 53.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -3.108 -8.868
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 53.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -2.608 -5.939
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 54.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -2.108 -3.939
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 54.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -1.608 -2.344
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 55.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -1.108 -1.285
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 55.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -0.608 -0.608
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 56.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -0.108 -0.108
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 56.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 0.392 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 57.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 0.892 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 57.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 1.392 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 58.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 1.892 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 58.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 2.392 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 59.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 2.892 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 59.5 6_slow_1200mv_85c
+SLACK setup CLOCK_50 3.392 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 60.0 6_slow_1200mv_85c
+SLACK setup CLOCK_50 3.892 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 54.264 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -1.844 -3.052
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 54.265 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -1.843 -3.049
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 54.266 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -1.842 -3.046
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 56.107 6_slow_1200mv_85c
+SLACK setup CLOCK_50 -0.001 -0.001
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 56.108 6_slow_1200mv_85c
+SLACK setup CLOCK_50 0.000 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 56.109 6_slow_1200mv_85c
+SLACK setup CLOCK_50 0.001 0.000
+SLACK hold CLOCK_50 0.250 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    17.82 MHz    17.82 MHz   CLOCK_50   
+SAMPLE 30.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -20.162 -585.330
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 30.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -19.662 -555.330
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 31.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -19.162 -526.529
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 31.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -18.662 -498.618
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 32.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -18.162 -471.585
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 32.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -17.662 -445.336
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 33.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -17.162 -419.489
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 33.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -16.662 -395.066
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 34.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -16.162 -371.066
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 34.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -15.662 -347.882
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 35.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -15.162 -325.656
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 35.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -14.662 -304.178
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 36.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -14.162 -283.447
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 36.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -13.662 -263.447
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 37.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -13.162 -243.961
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 37.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -12.662 -224.961
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 38.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -12.162 -206.495
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 38.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -11.662 -188.803
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 39.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -11.162 -172.041
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 39.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -10.662 -156.039
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 40.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -10.162 -141.063
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 40.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -9.662 -126.946
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 41.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -9.162 -113.454
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 41.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -8.662 -100.454
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 42.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -8.162 -88.328
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 42.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -7.662 -77.152
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 43.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -7.162 -66.715
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 43.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -6.662 -56.715
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 44.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -6.162 -47.486
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 44.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -5.662 -39.298
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 45.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -5.162 -32.116
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 45.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -4.662 -25.727
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 46.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -4.162 -19.780
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 46.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -3.662 -14.780
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 47.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -3.162 -10.694
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 47.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -2.662 -7.229
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 48.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -2.162 -4.623
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 48.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -1.662 -2.758
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 49.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -1.162 -1.487
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 49.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -0.662 -0.662
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 50.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 -0.162 -0.162
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 50.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 0.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 51.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 0.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 51.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 1.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 52.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 1.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 52.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 2.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 53.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 2.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 53.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 3.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 54.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 3.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 54.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 4.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 55.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 4.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 55.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 5.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 56.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 5.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 56.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 6.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 57.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 6.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 57.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 7.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 58.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 7.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 58.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 8.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 59.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 8.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 59.5 6_slow_1200mv_0c
+SLACK setup CLOCK_50 9.338 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 60.0 6_slow_1200mv_0c
+SLACK setup CLOCK_50 9.838 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 54.264 6_slow_1200mv_0c
+SLACK setup CLOCK_50 4.102 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 54.265 6_slow_1200mv_0c
+SLACK setup CLOCK_50 4.103 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 54.266 6_slow_1200mv_0c
+SLACK setup CLOCK_50 4.104 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 56.107 6_slow_1200mv_0c
+SLACK setup CLOCK_50 5.945 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 56.108 6_slow_1200mv_0c
+SLACK setup CLOCK_50 5.946 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 56.109 6_slow_1200mv_0c
+SLACK setup CLOCK_50 5.947 0.000
+SLACK hold CLOCK_50 0.247 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (332155): Fmax Summary
+    Info (332156):                Restricted
+    Info (332156):         Fmax         Fmax      Clock Note
+    Info (332156): ============ ============ ========== =====================
+    Info (332156):    19.94 MHz    19.94 MHz   CLOCK_50   
+SAMPLE 30.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 -1.436 -3.244
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 30.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 -0.936 -1.443
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 31.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 -0.436 -0.436
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 31.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 0.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 32.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 0.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 32.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 1.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 33.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 1.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 33.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 2.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 34.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 2.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 34.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 3.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 35.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 3.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 35.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 4.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 36.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 4.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 36.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 5.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 37.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 5.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 37.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 6.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 38.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 6.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 38.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 7.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 39.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 7.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 39.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 8.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 40.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 8.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 40.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 9.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 41.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 9.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 41.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 10.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 42.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 10.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 42.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 11.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 43.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 11.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 43.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 12.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 44.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 12.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 44.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 13.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 45.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 13.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 45.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 14.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 46.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 14.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 46.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 15.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 47.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 15.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 47.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 16.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 48.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 16.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 48.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 17.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 49.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 17.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 49.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 18.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 50.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 18.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 50.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 19.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 51.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 19.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 51.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 20.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 52.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 20.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 52.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 21.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 53.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 21.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 53.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 22.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 54.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 22.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 54.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 23.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 55.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 23.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 55.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 24.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 56.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 24.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 56.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 25.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 57.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 25.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 57.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 26.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 58.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 26.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 58.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 27.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 59.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 27.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 59.5 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 28.064 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 60.0 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 28.564 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 54.264 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 22.828 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 54.265 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 22.829 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 54.266 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 22.830 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 56.107 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 24.671 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 56.108 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 24.672 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+SAMPLE 56.109 MIN_fast_1200mv_0c
+SLACK setup CLOCK_50 24.673 0.000
+SLACK hold CLOCK_50 0.108 0.000
+Info (332140): No fmax paths to report
+Info (332140): No fmax paths to report
+SLACK minimum_pulse_width CLOCK_50 10.000 0.000
+Info (23030): Evaluation of Tcl script sweep_timequest.tcl was successful
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4869 megabytes
+    Info: Processing ended: Thu Dec  3 20:35:52 2026
+    Info: Elapsed time: 00:01:02
+    Info: Total CPU time (on all processors): 00:01:51

@@ -1,0 +1,9 @@
+{
+  "quartus_bin": "C:/intelFPGA_lite/22.1std/quartus/bin64",
+  "architectures": [
+    {"name": "A1", "arch_parameter": 1, "qpf": "../integer_multiplier_uart.qpf", "sdc": "integer_multiplier_uart.sdc", "sta_report": "output_files/integer_multiplier_uart.sta.rpt", "source_dirs": ["rtl", "tb"]},
+    {"name": "A2", "arch_parameter": 2, "qpf": "../integer_multiplier_uart.qpf", "sdc": "integer_multiplier_uart.sdc", "sta_report": "output_files/integer_multiplier_uart.sta.rpt", "source_dirs": ["rtl", "tb"]},
+    {"name": "A3", "arch_parameter": 3, "qpf": "../integer_multiplier_uart.qpf", "sdc": "integer_multiplier_uart.sdc", "sta_report": "output_files/integer_multiplier_uart.sta.rpt", "source_dirs": ["rtl", "tb"]},
+    {"name": "A4", "arch_parameter": 4, "qpf": "../integer_multiplier_uart.qpf", "sdc": "integer_multiplier_uart.sdc", "sta_report": "output_files/integer_multiplier_uart.sta.rpt", "source_dirs": ["rtl", "tb"]}
+  ]
+}

@@ -1,0 +1,133 @@
+period_ns,architecture,corner_report,check,clock,slack_ns,fmax_mhz,restricted_fmax_mhz
+53.804,A1,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.59,18.59
+53.804,A1,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,-0.001,,
+53.804,A1,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.343,,
+53.804,A1,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A1,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.77,20.77
+53.804,A1,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,5.663,,
+53.804,A1,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+53.804,A1,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A1,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,23.626,,
+53.804,A1,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.178,,
+53.804,A1,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A2,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,42.47,42.47
+53.804,A2,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,30.259,,
+53.804,A2,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.295,,
+53.804,A2,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.804,A2,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,47.86,47.86
+53.804,A2,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,32.91,,
+53.804,A2,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.293,,
+53.804,A2,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A2,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,39.785,,
+53.804,A2,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.139,,
+53.804,A2,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A3,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.71,18.71
+53.804,A3,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,0.349,,
+53.804,A3,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.315,,
+53.804,A3,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.804,A3,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.92,20.92
+53.804,A3,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,6.0,,
+53.804,A3,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+53.804,A3,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.996,,
+53.804,A3,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,23.918,,
+53.804,A3,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.156,,
+53.804,A3,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A4,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,42.04,42.04
+53.804,A4,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,30.016,,
+53.804,A4,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.357,,
+53.804,A4,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.804,A4,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,47.31,47.31
+53.804,A4,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,32.666,,
+53.804,A4,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.311,,
+53.804,A4,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.804,A4,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,39.722,,
+53.804,A4,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.186,,
+53.804,A4,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A1,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.59,18.59
+53.805,A1,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,0.0,,
+53.805,A1,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.343,,
+53.805,A1,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A1,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.77,20.77
+53.805,A1,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,5.664,,
+53.805,A1,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+53.805,A1,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A1,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,23.627,,
+53.805,A1,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.178,,
+53.805,A1,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A2,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,42.47,42.47
+53.805,A2,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,30.26,,
+53.805,A2,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.295,,
+53.805,A2,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.805,A2,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,47.86,47.86
+53.805,A2,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,32.911,,
+53.805,A2,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.293,,
+53.805,A2,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A2,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,39.786,,
+53.805,A2,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.139,,
+53.805,A2,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A3,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.71,18.71
+53.805,A3,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,0.35,,
+53.805,A3,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.315,,
+53.805,A3,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.805,A3,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.92,20.92
+53.805,A3,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,6.001,,
+53.805,A3,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+53.805,A3,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.996,,
+53.805,A3,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,23.919,,
+53.805,A3,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.156,,
+53.805,A3,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A4,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,42.04,42.04
+53.805,A4,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,30.017,,
+53.805,A4,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.357,,
+53.805,A4,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.805,A4,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,47.31,47.31
+53.805,A4,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,32.667,,
+53.805,A4,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.311,,
+53.805,A4,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.805,A4,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,39.723,,
+53.805,A4,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.186,,
+53.805,A4,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A1,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.59,18.59
+53.806,A1,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,0.001,,
+53.806,A1,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.343,,
+53.806,A1,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A1,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.77,20.77
+53.806,A1,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,5.665,,
+53.806,A1,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+53.806,A1,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A1,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,23.628,,
+53.806,A1,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.178,,
+53.806,A1,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A2,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,42.47,42.47
+53.806,A2,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,30.261,,
+53.806,A2,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.295,,
+53.806,A2,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.806,A2,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,47.86,47.86
+53.806,A2,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,32.912,,
+53.806,A2,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.293,,
+53.806,A2,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A2,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,39.787,,
+53.806,A2,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.139,,
+53.806,A2,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A3,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,18.71,18.71
+53.806,A3,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,0.351,,
+53.806,A3,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.315,,
+53.806,A3,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.806,A3,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,20.92,20.92
+53.806,A3,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,6.002,,
+53.806,A3,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.298,,
+53.806,A3,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.996,,
+53.806,A3,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,23.92,,
+53.806,A3,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.156,,
+53.806,A3,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A4,Slow 1200mV 85C Model Fmax Summary,fmax,CLOCK_50,,42.04,42.04
+53.806,A4,Slow 1200mV 85C Model Setup Summary,setup,CLOCK_50,30.018,,
+53.806,A4,Slow 1200mV 85C Model Hold Summary,hold,CLOCK_50,0.357,,
+53.806,A4,Slow 1200mV 85C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,9.999,,
+53.806,A4,Slow 1200mV 0C Model Fmax Summary,fmax,CLOCK_50,,47.31,47.31
+53.806,A4,Slow 1200mV 0C Model Setup Summary,setup,CLOCK_50,32.668,,
+53.806,A4,Slow 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.311,,
+53.806,A4,Slow 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,
+53.806,A4,Fast 1200mV 0C Model Setup Summary,setup,CLOCK_50,39.724,,
+53.806,A4,Fast 1200mV 0C Model Hold Summary,hold,CLOCK_50,0.186,,
+53.806,A4,Fast 1200mV 0C Model Minimum Pulse Width Summary,minimum pulse width,CLOCK_50,10.0,,

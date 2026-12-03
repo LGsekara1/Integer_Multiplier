@@ -1,0 +1,5 @@
+architecture,fit_target_period_ns,analysis_period_ns,reduction,final_adder,device,logic_elements,logic_element_utilization_pct,logic_array_blocks,multiplier_hierarchy_logic_cells,combinational_functions,registers,pins,memory_bits,m9k_blocks,embedded_multiplier_9bit_elements,plls,worst_slack_ns,worst_setup_slack_ns,worst_hold_slack_ns,minimum_reported_fmax_mhz,status
+A1,53.805,56.108,Wallace,Brent-Kung,EP4CE22F17C6,13622,61.03,992,11494,13331,1086,12,768,2,0,0,0.000,0.000,0.108,17.82,PASS
+A2,53.805,56.108,Wallace,+,EP4CE22F17C6,13404,60.05,966,11145,13098,1086,12,768,2,0,0,0.185,29.688,0.185,37.85,PASS
+A3,53.805,56.108,Dadda,Brent-Kung,EP4CE22F17C6,14326,64.18,1014,12226,14058,1086,12,768,2,0,0,0.163,1.843,0.163,18.43,PASS
+A4,53.805,56.108,Dadda,+,EP4CE22F17C6,14263,63.90,1017,12003,13956,1086,12,768,2,0,0,0.154,30.603,0.154,39.21,PASS

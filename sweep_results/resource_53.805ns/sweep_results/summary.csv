@@ -1,0 +1,5 @@
+period_ns,architecture,status,worst_slack_ns,minimum_reported_fmax_mhz
+53.805,A1,FAIL,-2.303,17.82
+53.805,A2,PASS,0.185,37.85
+53.805,A3,FAIL,-0.46,18.43
+53.805,A4,PASS,0.154,39.21

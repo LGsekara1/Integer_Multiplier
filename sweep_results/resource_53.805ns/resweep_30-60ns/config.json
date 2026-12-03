@@ -1,0 +1,29 @@
+{
+  "quartus_bin": "C:/intelFPGA_lite/22.1std/quartus/bin64",
+  "architectures": [
+    {
+      "name": "A1",
+      "sdc": "integer_multiplier_uart.sdc",
+      "sta_report": "output_files/integer_multiplier_uart.sta.rpt",
+      "qpf": "C:\\MORA_ACADEMICS\\SEM_5\\EN3021 DSD\\Integer_multiplier_final\\uart_mult_package\\sweep_results\\resource_53.805ns\\sweep_results\\projects\\A1\\integer_multiplier_uart.qpf"
+    },
+    {
+      "name": "A2",
+      "sdc": "integer_multiplier_uart.sdc",
+      "sta_report": "output_files/integer_multiplier_uart.sta.rpt",
+      "qpf": "C:\\MORA_ACADEMICS\\SEM_5\\EN3021 DSD\\Integer_multiplier_final\\uart_mult_package\\sweep_results\\resource_53.805ns\\sweep_results\\projects\\A2\\integer_multiplier_uart.qpf"
+    },
+    {
+      "name": "A3",
+      "sdc": "integer_multiplier_uart.sdc",
+      "sta_report": "output_files/integer_multiplier_uart.sta.rpt",
+      "qpf": "C:\\MORA_ACADEMICS\\SEM_5\\EN3021 DSD\\Integer_multiplier_final\\uart_mult_package\\sweep_results\\resource_53.805ns\\sweep_results\\projects\\A3\\integer_multiplier_uart.qpf"
+    },
+    {
+      "name": "A4",
+      "sdc": "integer_multiplier_uart.sdc",
+      "sta_report": "output_files/integer_multiplier_uart.sta.rpt",
+      "qpf": "C:\\MORA_ACADEMICS\\SEM_5\\EN3021 DSD\\Integer_multiplier_final\\uart_mult_package\\sweep_results\\resource_53.805ns\\sweep_results\\projects\\A4\\integer_multiplier_uart.qpf"
+    }
+  ]
+}
