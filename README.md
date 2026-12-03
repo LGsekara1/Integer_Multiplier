@@ -1,120 +1,84 @@
-# 64x64 integer multiplier with UART front end (DE0-Nano)
+﻿# 64 × 64 integer multiplier for DE0-Nano
 
-The multiplier no longer has A/B/C ports. Operands go in and the product comes out over a serial
-link, so the FPGA shows up as a COM port in any serial monitor (PuTTY, Tera Term, RealTerm, minicom, ...).
+This SystemVerilog project implements a UART-connected integer multiplier on the DE0-Nano's Cyclone IV E **EP4CE22F17C6** FPGA. It accepts two 64-bit integers and returns their full 128-bit product. Four multiplier implementations share the same controller and serial interface, allowing their timing and FPGA resource use to be compared under a common design.
 
-## Hardware you need
+## Digital design
 
-The DE0-Nano has **no USB-to-serial bridge** (its USB port is JTAG only). Use an external
-**3.3 V** USB-UART adapter (FT232, CP2102, CH340, ...) on the GPIO_0 header (JP1):
+[`uart_multiplier_top`](rtl/uart_multiplier_top.sv) connects the serial interface, two byte FIFOs, and the arithmetic controller. The design runs in the `CLOCK_50` clock domain. The `ARCH` parameter selects one multiplier at elaboration, with A1 as the RTL default.
 
-| Signal       | FPGA pin | JP1 header pin | Connect to adapter |
-|--------------|----------|----------------|--------------------|
-| `UART_RXD`   | PIN_D3 (GPIO_00) | 2      | adapter **TXD**    |
-| `UART_TXD`   | PIN_C3 (GPIO_01) | 4      | adapter **RXD**    |
-| GND          | -        | 12             | adapter **GND**    |
-
-Do not connect the adapter's 5 V pin. Make sure the adapter's logic level is set to 3.3 V.
-Other pins: `CLOCK_50` PIN_R8, `RESET_N` (KEY0) PIN_J15, `LED[7:0]` = A15, A13, B13, A11, D1, F3, B1, L3.
-Use I/O standard **3.3-V LVTTL** for all of them, and turn on the weak pull-up for `UART_RXD`.
-(These pin numbers were taken from published DE0-Nano tables; check them against the DE0-Nano user manual before powering up.)
-
-## Files
-
-| File | Role |
-|------|------|
-| `uart_multiplier_top.sv` | **Top level.** Ports: `CLOCK_50, RESET_N, UART_RXD, UART_TXD, LED[7:0]`. Picks the multiplier with `ARCH`. |
-| `uart_mult_ctrl.sv` | Line editor, hex parser, multiplier sequencing, reply formatter |
-| `uart_rx.sv`, `uart_tx.sv` | 8N1 UART (default 115200 baud from the 50 MHz clock) |
-| `sync_fifo.sv` | Small FIFO used for RX (32 bytes) and TX (64 bytes) |
-| `multiplier_A1..A4.sv`, `booth_radix4_pp.sv`, `wallace_reduction.sv`, `dadda_reduction.sv`, `brent_kung_adder.sv` | Your multiplier cores, **unchanged** |
-| `tb_uart_multiplier.sv` | End-to-end testbench through the serial pins |
-| `tb_core_check.sv` | Core-level regression for A1..A4 (your original `tb_multiplier_A1.sv` still works too) |
-
-## Building in Quartus
-
-1. Create a project for device **EP4CE22F17C6** (Cyclone IV E) with top-level entity `uart_multiplier_top`.
-2. Add all `.sv` files from `rtl/`.
-3. Pick the architecture with the `ARCH` parameter of `uart_multiplier_top` (1 to 4; edit the default, or use
-   `set_parameter -name ARCH 3` in the .qsf). Only one multiplier is built per compile; four would not fit.
-
-   | ARCH | Core | Reduction | Final adder |
-   |------|------|-----------|-------------|
-   | 1 | `multiplier_A1` | Wallace | Brent-Kung |
-   | 2 | `multiplier_A2` | Wallace | `+` |
-   | 3 | `multiplier_A3` | Dadda | Brent-Kung |
-   | 4 | `multiplier_A4` | Dadda | `+` |
-
-4. Assign the pins above and add `create_clock -period 20.000 [get_ports CLOCK_50]` to your SDC.
-5. If Quartus stops on a loop iteration limit in `dadda_reduction.sv` (A3/A4), raise the Verilog HDL loop limit in
-   Analysis & Synthesis settings.
-
-Parameters of `uart_multiplier_top`: `BAUD` (115200), `CLK_FREQ` (50 MHz), `ECHO` (1), `MULT_CYCLES` (32).
-
-## Using it
-
-Open the adapter's COM port at **115200 baud, 8 data bits, no parity, 1 stop bit, no flow control**.
-Press KEY0 (reset) and the banner appears, which also confirms the FPGA to PC direction works:
-
-```
-UART 64x64 multiplier A1 ready
-Usage: <hexA> <hexB> + Enter, e.g. FFFF 10
+```mermaid
+flowchart LR
+    OP[Operand registers] --> BOOTH[Radix-4 Booth recoder]
+    BOOTH -->|33 aligned partial products| RED[Wallace or Dadda reduction]
+    RED -->|Two 128-bit rows| ADD[Final carry-propagate addition]
+    ADD -->|128-bit product| RES[Result capture register]
 ```
 
-Type two unsigned hex numbers and press Enter:
+The [radix-4 Booth recoder](rtl/booth_radix4_pp.sv) reads overlapping three-bit groups of the multiplier and selects `0`, `±A`, or `±2A` for each group. The partial products are aligned at two-bit intervals. An extra high-order group preserves unsigned multiplication across the full 64-bit input range.
 
+The [Wallace reducer](rtl/wallace_reduction.sv) groups partial-product rows into carry-save stages. The [Dadda reducer](rtl/dadda_reduction.sv) uses scheduled column heights to determine where full and half adders are needed. Both produce two rows, and a final adder resolves the carries into the 128-bit result.
+
+| Architecture | Reduction | Final adder |
+|---|---|---|
+| A1 | Wallace | `brent_kung_adder` |
+| A2 | Wallace | SystemVerilog `+` |
+| A3 | Dadda | `brent_kung_adder` |
+| A4 | Dadda | SystemVerilog `+` |
+
+`ARCH` values 1–4 map to A1–A4. The current [`brent_kung_adder`](rtl/brent_kung_adder.sv) implementation retains a dependency on the previous carry in its final carry recurrence. The measured A1 and A3 results describe this RTL implementation.
+
+The [controller](rtl/uart_mult_ctrl.sv) parses operands into `a_q` and `b_q` and holds them stable while the combinational multiplier settles. It captures the product in `res_sh` after the `MULT_CYCLES` wait, which defaults to 32 clocks or **640 ns at 50 MHz**. Signed operation uses the same unsigned multiplier core. The controller multiplies the operand magnitudes and formats the result with the appropriate sign. Decimal results go through a 128-cycle binary-to-BCD conversion before transmission.
+
+## UART communication
+
+The serial interface uses **115200 baud, 8N1** by default. Each byte occupies one start bit, eight data bits sent least significant bit first, and one stop bit. The RX input is asynchronous to `CLOCK_50`. [`uart_rx`](rtl/uart_rx.sv) synchronizes it, checks the start bit near its midpoint, and samples subsequent bits near their centers. A low stop bit signals a framing error. [`uart_tx`](rtl/uart_tx.sv) serializes reply bytes using the same clock-derived bit period.
+
+```mermaid
+sequenceDiagram
+    participant H as Host serial terminal
+    participant RX as UART RX and 32-byte FIFO
+    participant C as Arithmetic controller
+    participant M as Multiplier core
+    participant TX as 64-byte FIFO and UART TX
+    H->>RX: ASCII operand line ending in CR or LF
+    RX->>C: Buffered input bytes
+    C->>M: Two 64-bit magnitudes
+    M-->>C: 128-bit product after the settling wait
+    C->>TX: Formatted product and CR/LF
+    TX-->>H: Serial reply
 ```
-FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF
-FFFFFFFFFFFFFFFE0000000000000001
-```
 
-- 1 to 16 hex digits per operand, upper or lower case, leading zeros optional. **No `0x` prefix.**
-- Separators: space, tab, comma or `*`. Enter is CR, LF or CR+LF.
-- The reply is always 32 hex digits followed by CR LF (the full 128-bit product).
-- A bad line gives `ERR` (non-hex character, one or three operands, more than 16 digits, line over 40 characters).
-- Backspace/Delete edits the line, Esc cancels it, `?` + Enter reprints the banner.
-- Check against Python: `python -c "print(f'{0xFF*0x10:032X}')"`
+The default protocol is **unsigned decimal**. For example, the operand line `1234 5678` produces the reply `7006652`. Spaces, tabs, commas, and `*` are valid separators. The line editor supports Backspace and Escape, and optional character echo is enabled by default.
 
-Scripting: with `ECHO=1` the FPGA sends back every typed character, so a script should read each reply before
-sending the next line, or set `ECHO` to 0. Pasting many lines at once with echo on can overflow the 32-byte RX FIFO.
+| Input or mode | Meaning |
+|---|---|
+| `S` or `U` | Selects signed or unsigned 64-bit operand interpretation |
+| `?` | Returns the banner and current mode |
+| Decimal | Returns the product without leading zeros |
+| Hexadecimal (`DECIMAL=0`) | Accepts 1–16 hex digits per operand without a `0x` prefix and returns 32 magnitude digits, with a minus sign for negative products |
+| Invalid input | Returns `ERR` for malformed operands, values outside the selected range, or lines exceeding 48 characters |
 
-## LEDs
+The host interface is a 3.3 V USB-to-UART adapter on GPIO_0. `UART_RXD` is on JP1 pin 2 (`PIN_D3`), `UART_TXD` is on JP1 pin 4 (`PIN_C3`), and JP1 pin 12 is ground. The DE0-Nano USB port provides JTAG. The LEDs indicate receive and transmit activity, controller busy, rejected input, FIFO overrun, framing error, and the selected architecture. The [Terasic DE0-Nano User Manual](https://www.ti.com/lit/ug/tidu737/tidu737.pdf#page=18) shows the GPIO header orientation.
 
-| LED | Meaning |
-|-----|---------|
-| 0 | RX activity |
-| 1 | TX activity |
-| 2 | controller busy |
-| 3 | last line was rejected (`ERR`) |
-| 4 | RX FIFO overrun (sticky until reset) |
-| 5 | framing error seen (sticky until reset); usually a wrong baud rate |
-| 7:6 | `ARCH - 1` in binary |
+## Timing and resource results
 
-## Timing
+The timing experiment kept the operand-to-result multicycle exceptions commented out in the [SDC](integer_multiplier_uart.sdc), so TimeQuest evaluated the datapath against a single-cycle requirement. Quartus Prime Lite 22.1std fitted the four designs with a 53.805 ns constraint. TimeQuest then swept **30–60 ns** in **0.5 ns** steps with placement and routing fixed. The first common pass on that grid was 56.5 ns. The refined crossing was **56.108 ns (17.823 MHz)**, where A1 reached zero worst-case slack. At 56.107 ns, A1 still had −0.001 ns slack.
 
-The multiplier is purely combinational and far slower than one 50 MHz clock. The controller holds the operands
-steady and captures the product `MULT_CYCLES` clocks later (32 clocks = 640 ns), so it works without pipelining.
-If you want clean timing reports, add a multicycle constraint from the operand registers (`u_ctrl|a_q`, `u_ctrl|b_q`)
-to the result register (`u_ctrl|res_sh`) with the same cycle count. Without it, Quartus will report the multiplier
-path as failing at 50 MHz even though the design works. To read the real delay of each architecture, run
-`report_timing` on that path with the multicycle set to 1.
+![Worst-case timing slack from 30 to 60 ns, highlighting the 56.108 ns common-pass threshold](docs/timing-sweep-30-60ns.png)
 
-## Verification status
+| Architecture | Total logic elements | Multiplier logic cells | Worst setup slack at 56.108 ns | Worst slack at 56.108 ns | Minimum reported Fmax |
+|---|---:|---:|---:|---:|---:|
+| A1 | 13,622 (61.03%) | 11,494 | 0.000 ns | 0.000 ns | 17.82 MHz |
+| A2 | 13,404 (60.05%) | 11,145 | +29.688 ns | +0.185 ns | 37.85 MHz |
+| A3 | 14,326 (64.18%) | 12,226 | +1.843 ns | +0.163 ns | 18.43 MHz |
+| A4 | 14,263 (63.90%) | 12,003 | +30.603 ns | +0.154 ns | 39.21 MHz |
 
-- Cores A1 to A4 pass a 684-vector product check.
-- The full serial test (banner, 618 checks: directed patterns, random values, format variants, error lines,
-  backspace/Esc/`?`, pipelined lines, +/-2 % sender baud error, framing error, reset mid-line) passes for **A2** with
-  echo on and echo off, in simulation at a fast baud rate.
-- The same serial test was **not completed** for A1, A3 and A4, and not at 115200 baud. The UART and controller are
-  identical for all four, so only the core selection differs.
-- Nothing has been compiled in Quartus or run on a board.
+Each design used 1,086 registers, 12 I/O pins, and two M9K blocks holding 768 bits. All four used zero embedded multipliers and PLLs. **A2 used the fewest logic elements. A4 had the highest reported Fmax for this set of fits.** Earlier fits built with a 35 ns constraint reached a common pass at 53.805 ns. The change illustrates how placement and routing affect post-fit timing.
 
-## Issues found in the existing cores (left unchanged)
+At a shared clock and cycle count, all four architectures have the same controller-level multiplication wait. A performance comparison at individual clock rates depends on each architecture's shortest timing-clean period. End-to-end UART latency also includes serial transfer, parsing, and result formatting.
 
-- `brent_kung_adder.sv` computes the final carries with a 128-long ripple chain (`C[i]` depends on `C[i-1]`), and
-  the down-sweep results are never used. It gives correct sums, but it is not a real Brent-Kung adder and its delay
-  grows linearly with width. This matters if you compare A1/A3 against A2/A4.
-- `dadda_reduction.sv` lets carries created in a stage feed adders in the next column of the same stage, so the
-  tree ripples across columns instead of having a fixed number of adder levels. The result is correct, but the
-  delay is not that of a true Dadda tree.
-- Both are the reason `MULT_CYCLES` defaults to a generous 32.
+## Verification
+
+[`tb_core_check.sv`](tb/tb_core_check.sv) checks each multiplier against SystemVerilog multiplication using 684 directed, walking-one, and pseudorandom vectors. [`tb_uart_multiplier.sv`](tb/tb_uart_multiplier.sv) exercises command and reply behavior through the serial pins. Earlier project notes record passing core checks for A1–A4 and fast-baud serial simulation for A2 with echo enabled and disabled.
+
+All four architectures completed Quartus synthesis and fitting. The timing and resource results describe the FPGA builds and TimeQuest analyses. Physical board results have yet to be recorded.
