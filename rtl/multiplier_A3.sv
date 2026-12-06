@@ -1,28 +1,33 @@
 
-module multiplier_A3 (
-    input  logic [63:0]  A,
-    input  logic [63:0]  B,
-    output logic [127:0] C
+module multiplier_A3 #(
+    parameter int OPERAND_WIDTH = 64
+) (
+    input  logic [OPERAND_WIDTH-1:0]  A,
+    input  logic [OPERAND_WIDTH-1:0]  B,
+    output logic [2*OPERAND_WIDTH-1:0] C
 );
 
-    logic [127:0] pp [0:32];
-    logic [127:0] row_sum;
-    logic [127:0] row_carry;
+    localparam int PRODUCT_WIDTH = 2 * OPERAND_WIDTH;
+    localparam int NUM_PP = OPERAND_WIDTH / 2 + 1;
 
-    booth_radix4_pp u_booth (
+    logic [PRODUCT_WIDTH-1:0] pp [0:NUM_PP-1];
+    logic [PRODUCT_WIDTH-1:0] row_sum;
+    logic [PRODUCT_WIDTH-1:0] row_carry;
+
+    booth_radix4_pp #(.OPERAND_WIDTH(OPERAND_WIDTH)) u_booth (
         .A  (A),
         .B  (B),
         .pp (pp)
     );
 
-    dadda_reduction u_dadda (
+    dadda_reduction #(.WIDTH(PRODUCT_WIDTH), .NUM_PP(NUM_PP)) u_dadda (
         .pp        (pp),
         .row_sum   (row_sum),
         .row_carry (row_carry)
     );
 
     brent_kung_adder #(
-        .WIDTH(128)
+        .WIDTH(PRODUCT_WIDTH)
     ) u_final_adder (
         .A    (row_sum),
         .B    (row_carry),

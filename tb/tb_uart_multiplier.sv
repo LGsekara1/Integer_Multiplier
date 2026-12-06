@@ -34,10 +34,12 @@ module tb_uart_multiplier;
     localparam int ARCH         = `ARCH_N;
     localparam bit DEC          = (`DEC_TB != 0);
     localparam bit SGN0         = (`SIGNED_TB != 0);
-    bit            smode        = SGN0;      // mode the DUT is expected to be in
+    localparam int RESET_WIDTH  = 128;
+    bit            smode        = SGN0;      // expected signedness
+    int            active_width = RESET_WIDTH;
     localparam int CLK_PS       = 20_000;
     localparam int CLKS_PER_BIT = (CLK_FREQ + BAUD / 2) / BAUD;
-    localparam int NOM_BIT_PS   = CLKS_PER_BIT * CLK_PS;
+    localparam time NOM_BIT_PS  = time'(CLKS_PER_BIT) * CLK_PS;
 
     // ------------------------------------------------------------------
     // DUT
@@ -71,7 +73,7 @@ module tb_uart_multiplier;
     // ------------------------------------------------------------------
     integer errors = 0;
     integer tests  = 0;
-    integer tx_bit_ps = NOM_BIT_PS;     // bit time used when the TB transmits
+    time tx_bit_ps = NOM_BIT_PS;        // bit time used when the TB transmits
 
     // ------------------------------------------------------------------
     // Serial monitor (PC receiver): collects every byte the FPGA sends
@@ -131,19 +133,26 @@ module tb_uart_multiplier;
         nl = (ECHO != 0) ? crlf() : "";
     endfunction
 
-    function automatic string result(input logic [63:0] a, input logic [63:0] b);
-        logic [127:0] p;
-        string        t;
-        begin
-            p = {64'b0, a} * {64'b0, b};
-            if (DEC) begin
-                t = $sformatf("%0d", p);
-                result = {t, crlf()};
-            end else begin
-                t = $sformatf("%032x", p);
-                result = {t.toupper(), crlf()};
-            end
-        end
+    function automatic string unsigned_text(input logic [255:0] value);
+        string text_value;
+        if (DEC) return $sformatf("%0d", value);
+        text_value = $sformatf("%0h", value);
+        return text_value.toupper();
+    endfunction
+
+    function automatic string product_text(input logic [255:0] magnitude, input bit negative);
+        string text_value;
+        text_value = unsigned_text(magnitude);
+        if (!DEC)
+            while (text_value.len() < active_width / 2) text_value = {"0", text_value};
+        if (negative) text_value = {"-", text_value};
+        return {text_value, crlf()};
+    endfunction
+
+    function automatic string result(input logic [127:0] a, input logic [127:0] b);
+        logic [255:0] product;
+        product = {128'b0, a} * {128'b0, b};
+        return product_text(product, 1'b0);
     endfunction
 
     function automatic string mode_line();
@@ -155,43 +164,30 @@ module tb_uart_multiplier;
     endfunction
 
     // signed product printed as sign + magnitude
-    function automatic string result_s(input logic signed [63:0] a, input logic signed [63:0] b);
-        logic signed [127:0] p, m;
-        string t, sg;
-        begin
-            p = 128'(a) * 128'(b);
-            m = (p < 0) ? -p : p;
-            if (p < 0) sg = "-"; else sg = "";
-            if (DEC) begin
-                t = $sformatf("%0d", m);
-            end else begin
-                t = $sformatf("%032x", m);
-                t = t.toupper();
-            end
-            result_s = {sg, t, crlf()};
-        end
+    function automatic string result_s(input logic signed [127:0] a, input logic signed [127:0] b);
+        logic signed [255:0] product;
+        product = 256'(a) * 256'(b);
+        return product_text(product < 0 ? -product : product, product < 0);
     endfunction
 
-    // operand text for a signed value
-    function automatic string sline(input logic signed [63:0] a);
-        logic [63:0] m;
-        string t;
-        begin
-            if (DEC) begin
-                sline = $sformatf("%0d", a);
-            end else begin
-                m = (a < 0) ? -a : a;
-                t = $sformatf("%0X", m);
-                if (a < 0) sline = {"-", t}; else sline = t;
-            end
-        end
+    // The magnitude of the most negative operand still fits in 128 unsigned bits.
+    function automatic string sline(input logic signed [127:0] a);
+        logic [127:0] magnitude;
+        magnitude = (a < 0) ? -a : a;
+        if (a < 0) return {"-", unsigned_text(magnitude)};
+        return unsigned_text(magnitude);
+    endfunction
+
+    function automatic string width_line();
+        return {$sformatf("Width: %0d", active_width), crlf()};
     endfunction
 
     function automatic string banner();
-        banner = {$sformatf("UART 64x64 multiplier A%0d ready", ARCH), crlf(),
-                  DEC ? "Usage: <decA> <decB> + Enter, e.g. 1234 5678"
-                      : "Usage: <hexA> <hexB> + Enter, e.g. FFFF 10", crlf(),
-                  "S = signed, U = unsigned, ? = help", crlf(), mode_line()};
+        banner = {$sformatf("UART multiplier A%0d ready", ARCH), crlf(),
+                  DEC ? "Usage: <decA> <decB> + Enter, e.g. 12 34"
+                      : "Usage: <hexA> <hexB> + Enter, e.g. 7F 10", crlf(),
+                  "W 8/16/32/64/128 = width, S = signed, U = unsigned, ? = help", crlf(),
+                  mode_line(), width_line()};
     endfunction
 
     function automatic string err_str();
@@ -257,7 +253,7 @@ module tb_uart_multiplier;
     // ------------------------------------------------------------------
     // One complete transaction: type "A B", press Enter, check echo + result
     // ------------------------------------------------------------------
-    task automatic mult_line(input string line, input logic [63:0] a, input logic [63:0] b,
+    task automatic mult_line(input string line, input logic [127:0] a, input logic [127:0] b,
                              input string what);
         begin
             send_str(line);
@@ -266,16 +262,15 @@ module tb_uart_multiplier;
         end
     endtask
 
-    task automatic mult_pair(input logic [63:0] a, input logic [63:0] b);
+    task automatic mult_pair(input logic [127:0] a, input logic [127:0] b);
         string line;
         begin
-            if (DEC) line = $sformatf("%0d %0d", a, b);
-            else     line = $sformatf("%0X %0X", a, b);
+            line = {unsigned_text(a), " ", unsigned_text(b)};
             mult_line(line, a, b, $sformatf("mult %s", line));
         end
     endtask
 
-    task automatic mult_s(input logic signed [63:0] a, input logic signed [63:0] b);
+    task automatic mult_s(input logic signed [127:0] a, input logic signed [127:0] b);
         string line;
         begin
             line = {sline(a), " ", sline(b)};
@@ -296,12 +291,40 @@ module tb_uart_multiplier;
         end
     endtask
 
+    task automatic set_width(input int new_width, input string command = "");
+        if (command == "") command = $sformatf("W %0d", new_width);
+        send_str(command);
+        send_byte(8'h0D);
+        active_width = new_width;
+        expect_str({echo(command), nl(), width_line()}, $sformatf("select %0d-bit operands", new_width));
+    endtask
+
     task automatic err_line(input string line, input string what);
         begin
             send_str(line);
             send_byte(8'h0D);
             expect_str({echo(line), nl(), err_str()}, what);
         end
+    endtask
+
+    task automatic check_width(input int width);
+        logic [127:0] unsigned_max, sign_bit;
+        logic signed [127:0] signed_min, signed_max;
+        set_width(width);
+        unsigned_max = {128{1'b1}} >> (128 - width);
+        sign_bit = 128'd1 << (width - 1);
+        signed_min = -$signed(sign_bit);
+        signed_max = $signed(sign_bit - 1'b1);
+
+        mult_pair(unsigned_max, unsigned_max);
+        err_line({unsigned_text({1'b0, unsigned_max} + 129'd1), " 1"}, "unsigned overflow");
+
+        set_mode(1'b1);
+        mult_s(signed_min, signed_max);
+        mult_s(signed_min, signed_min);
+        err_line({unsigned_text(sign_bit), " 1"}, "signed positive overflow");
+        err_line({"1 -", unsigned_text(sign_bit + 1'b1)}, "signed negative overflow");
+        set_mode(1'b0);
     endtask
 
     function automatic [63:0] xorshift(input [63:0] x);
@@ -338,6 +361,31 @@ module tb_uart_multiplier;
         rst_n = 1'b1;
         expect_str(banner(), "banner after reset");
         if (SGN0) set_mode(1'b0);            // the unsigned tests below need unsigned mode
+        mult_pair(128'h8000_0000_0000_0001_0000_0000_0000_0003,
+                  128'h0000_0000_0000_0005_0000_0000_0000_0007);
+
+        for (int width = 8; width <= RESET_WIDTH; width *= 2)
+            check_width(width);
+
+        set_width(8, "w8");
+        set_width(16, {" ", 8'h09, "W", 8'h09, "16  "});
+        err_line("W 7", "unsupported width");
+        err_line("W", "missing width");
+        err_line("W 1 6", "split width argument");
+        err_line("W 1600", "width argument too long");
+        err_line("W 16x", "trailing width argument characters");
+        send_str("?"); send_byte(8'h0D);
+        expect_str({echo("?"), nl(), banner()}, "invalid width commands preserve active width");
+        mult_pair(16'hFFFF, 16'hFFFF);
+
+        // Change width and immediately send an operand line.
+        send_str("W 32"); send_byte(8'h0D);
+        send_str("12 3"); send_byte(8'h0D);
+        active_width = 32;
+        expect_str({echo("W 32"), nl(), width_line(), echo("12 3"), nl(),
+                    result(DEC ? 128'd12 : 128'h12, 128'd3)}, "pipelined width command and multiply");
+
+        set_width(64);
 
         // ---- directed values -------------------------------------------
 `ifdef QUICK
@@ -433,10 +481,12 @@ module tb_uart_multiplier;
         err_line("1 2x",                             "trailing garbage");
         if (led[3] !== 1'b1) begin errors++; $display("FAIL: LED[3] not set after ERR"); end
 
-        // line longer than the 48-character buffer: only first 48 are echoed
-        s1 = "1                                                2";      // 1 + 48 spaces + 2 = 51 chars
+        // A line longer than the buffer echoes only its first 86 characters.
+        s1 = "1";
+        repeat (86) s1 = {s1, " "};
+        s1 = {s1, "2"};
         send_str(s1); send_byte(8'h0D);
-        expect_str({echo(s1.substr(0, 47)), nl(), err_str()}, "line too long");
+        expect_str({echo(s1.substr(0, 85)), nl(), err_str()}, "line too long");
 
         // the design recovers: a good line right after errors
         mult_pair(64'h1234, 64'h5678);
@@ -576,13 +626,15 @@ module tb_uart_multiplier;
                     echo("4 5"),   nl(), result(64'd4, 64'd5)}, "pipelined signed lines + mode switch");
 
         // ---- reset in the middle of a line --------------------------------
-        set_mode(1'b1);                      // power-up mode must come back after reset
+        set_width(8);
+        set_mode(!SGN0);                     // Reset must restore signedness and width.
         send_str("12 3");                    // partial line, no Enter
         expect_str(echo("12 3"), "partial echo before reset");
         rst_n = 1'b0;
         repeat (5) @(posedge clk);
         rst_n = 1'b1;
         smode = SGN0;
+        active_width = RESET_WIDTH;
         expect_str(banner(), "banner after mid-line reset");
         mult_pair(64'h4, 64'h4);             // old partial line must be gone
 
@@ -597,15 +649,14 @@ module tb_uart_multiplier;
         if (errors == 0)
             $display("PASS: UART A%0d baud=%0d echo=%0d %s powerup=%s (%0d checks)", ARCH, BAUD, ECHO, DEC ? "decimal" : "hex", SGN0 ? "signed" : "unsigned", tests);
         else
-            $display("FAIL: UART A%0d baud=%0d echo=%0d %s powerup=%s (%0d errors / %0d checks)", ARCH, BAUD, ECHO, DEC ? "decimal" : "hex", SGN0 ? "signed" : "unsigned", errors, tests);
+            $fatal(1, "FAIL: UART A%0d baud=%0d echo=%0d %s powerup=%s (%0d errors / %0d checks)", ARCH, BAUD, ECHO, DEC ? "decimal" : "hex", SGN0 ? "signed" : "unsigned", errors, tests);
         $finish;
     end
 
     // watchdog
     initial begin
         #(64'd20_000_000_000_000);
-        $display("FAIL: simulation watchdog expired");
-        $finish;
+        $fatal(1, "FAIL: simulation watchdog expired");
     end
 
 endmodule

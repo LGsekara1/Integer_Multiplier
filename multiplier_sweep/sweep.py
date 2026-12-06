@@ -67,6 +67,7 @@ def prepare_project(arch, config_dir, out, sta_only):
         qsf = (qpf.parent / f'{revision}.qsf').read_text(encoding='utf-8')
         qsf = re.sub(r'^[ \t]*set_parameter[ \t]+-name[ \t]+ARCH\b[^\r\n]*$', '', qsf, flags=re.M)
         qsf += f'\nset_parameter -name ARCH {int(arch["arch_parameter"])}\n'
+        qsf = re.sub(r'^[ \t]*set_global_assignment[ \t]+-name[ \t]+SDC_FILE\b[^\r\n]*$', '', qsf, flags=re.M)
         qsf += f'set_global_assignment -name SDC_FILE "{arch["sdc"]}"\n'
         (build / f'{revision}.qsf').write_text(qsf, encoding='utf-8')
         shutil.copyfile(sdc, build / arch['sdc'])

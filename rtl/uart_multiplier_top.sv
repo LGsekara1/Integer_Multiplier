@@ -12,6 +12,8 @@
 //      3 = multiplier_A3  Booth + Dadda   + Brent-Kung
 //      4 = multiplier_A4  Booth + Dadda   + '+'
 //
+//  OPERAND_WIDTH selects the reset precision. UART commands change it at runtime.
+//
 //  LEDs:  0 RX activity      1 TX activity     2 controller busy
 //         3 last line = ERR  4 RX FIFO overrun (sticky)
 //         5 framing error (sticky)   7:6 = ARCH-1 in binary
@@ -23,7 +25,8 @@ module uart_multiplier_top #(
     parameter int MULT_CYCLES = 32,            // keep equal to MULT_CYCLES in the .sdc (cycles to wait for the multiplier to settle)
     parameter bit ECHO        = 1'b1,
     parameter bit DECIMAL     = 1'b1,              // 1: decimal I/O, 0: hex I/O
-    parameter bit SIGNED_DEFAULT = 1'b0            // mode after reset: 1 signed, 0 unsigned (S/U commands switch it)
+    parameter bit SIGNED_DEFAULT = 1'b0,           // mode after reset: 1 signed, 0 unsigned
+    parameter int OPERAND_WIDTH = 128
 ) (
     input  logic       CLOCK_50,
     input  logic       RESET_N,                // KEY0, active low
@@ -106,12 +109,13 @@ module uart_multiplier_top #(
     // -----------------------------------------------------------------------
     // Controller + multiplier
     // -----------------------------------------------------------------------
-    logic [63:0]  mult_a, mult_b;
+    logic [63:0] mult_a, mult_b;
     logic [127:0] mult_c;
     logic         ctrl_busy, line_err;
 
     uart_mult_ctrl #(
         .ARCH        (ARCH),
+        .OPERAND_WIDTH (OPERAND_WIDTH),
         .MULT_CYCLES (MULT_CYCLES),
         .ECHO        (ECHO),
         .DECIMAL     (DECIMAL),
@@ -133,14 +137,18 @@ module uart_multiplier_top #(
     );
 
     generate
+        if (OPERAND_WIDTH != 8 && OPERAND_WIDTH != 16 && OPERAND_WIDTH != 32 &&
+            OPERAND_WIDTH != 64 && OPERAND_WIDTH != 128) begin : G_BAD_WIDTH
+            ERROR_OPERAND_WIDTH_must_be_8_16_32_64_or_128 u_bad ();
+        end
         if (ARCH == 1) begin : G_A1
-            multiplier_A1 u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
+            multiplier_A1 #(.OPERAND_WIDTH(64)) u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
         end else if (ARCH == 2) begin : G_A2
-            multiplier_A2 u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
+            multiplier_A2 #(.OPERAND_WIDTH(64)) u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
         end else if (ARCH == 3) begin : G_A3
-            multiplier_A3 u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
+            multiplier_A3 #(.OPERAND_WIDTH(64)) u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
         end else if (ARCH == 4) begin : G_A4
-            multiplier_A4 u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
+            multiplier_A4 #(.OPERAND_WIDTH(64)) u_mult (.A(mult_a), .B(mult_b), .C(mult_c));
         end else begin : G_BAD
             // Deliberately undefined module: elaboration fails with a clear name.
             ERROR_ARCH_parameter_must_be_1_to_4 u_bad ();

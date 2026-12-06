@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// dadda_reduction : 33 partial-product rows -> 2 rows (Dadda tree)
+// dadda_reduction : partial-product rows -> 2 rows (Dadda tree)
 //
 //  Structural / generate-based version.  The reduction plan (how many full
 //  adders and half adders every column gets in every stage) is computed once
@@ -8,41 +8,43 @@
 //  unlike a behavioural version that copies a huge bit heap in nested loops.
 //
 //  Dadda rules used:
-//    * stage target heights 28, 19, 13, 9, 6, 4, 3, 2
+//    * stage targets come from the height sequence 2, 3, 4, 6, 9, ...
 //    * columns are planned LSB -> MSB; carries coming from the column to the
 //      right in the SAME stage count towards the height of this column
 //    * adders only consume bits that existed at the START of the stage, so a
 //      carry never feeds an adder of the same stage (no ripple across columns)
-//    * carries out of bit 127 are dropped (result is modulo 2^128)
+//    * carries out of the highest product bit are dropped
 // ---------------------------------------------------------------------------
-module dadda_reduction (
-    input  logic [127:0] pp [0:32],
+module dadda_reduction #(
+    parameter int WIDTH = 128,
+    parameter int NUM_PP = 33
+) (
+    input  logic [WIDTH-1:0] pp [0:NUM_PP-1],
 
-    output logic [127:0] row_sum,
-    output logic [127:0] row_carry
+    output logic [WIDTH-1:0] row_sum,
+    output logic [WIDTH-1:0] row_carry
 );
 
-    localparam integer WIDTH  = 128;
-    localparam integer NUM_PP = 33;
-    localparam integer STAGES = 8;
-    localparam integer MAXH   = 40;       // >= tallest column at any stage
+    function automatic integer count_stages(input integer rows);
+        integer height;
+        count_stages = 0;
+        height = 2;
+        while (height < rows) begin
+            height = (3 * height) / 2;
+            count_stages = count_stages + 1;
+        end
+    endfunction
+
+    localparam integer STAGES = count_stages(NUM_PP);
+    localparam integer MAXH   = NUM_PP;  // Initial height, before any reduction.
 
     // ------------------------------------------------------------------
     // Elaboration-time plan
     // ------------------------------------------------------------------
     function automatic integer target_of(input integer s);
-        begin
-            case (s)
-                0:       target_of = 28;
-                1:       target_of = 19;
-                2:       target_of = 13;
-                3:       target_of = 9;
-                4:       target_of = 6;
-                5:       target_of = 4;
-                6:       target_of = 3;
-                default: target_of = 2;
-            endcase
-        end
+        target_of = 2;
+        for (integer i = s + 1; i < STAGES; i = i + 1)
+            target_of = (3 * target_of) / 2;
     endfunction
 
     // Tables (8 bits per entry): t = 0 height entering stage s, 1 = #full

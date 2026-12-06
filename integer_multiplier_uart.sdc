@@ -39,11 +39,13 @@ set_time_format -unit ns -decimal_places 3
 # Create Clock
 #**************************************************************
 
-create_clock -name {CLOCK_50} -period 35.000 -waveform { 0.000 10.00 } [get_ports {CLOCK_50}]
+create_clock -name {CLOCK_50} -period 20.000 -waveform { 0.000 10.00 } [get_ports {CLOCK_50}]
 
-#Constrains by design
-#set_multicycle_path -setup -end -from [get_registers {*u_ctrl|a_q[*] *u_ctrl|b_q[*]}] -to [get_registers {*u_ctrl|res_sh[*]}] 32
-#set_multicycle_path -hold  -end -from [get_registers {*u_ctrl|a_q[*] *u_ctrl|b_q[*]}] -to [get_registers {*u_ctrl|res_sh[*]}] 31
+# Match the MULT_CYCLES wait in uart_mult_ctrl for each core product.
+set core_launch [get_registers {*u_ctrl|a_q* *u_ctrl|b_q* *u_ctrl|product_step*}]
+set core_capture [get_registers {*u_ctrl|core_product_q*}]
+set_multicycle_path -setup -end -from $core_launch -to $core_capture 32
+set_multicycle_path -hold  -end -from $core_launch -to $core_capture 31
 
 #**************************************************************
 # Create Generated Clock

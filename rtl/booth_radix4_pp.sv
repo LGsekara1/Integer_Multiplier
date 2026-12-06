@@ -1,30 +1,33 @@
 
-module booth_radix4_pp (
-    input  logic [63:0] A,
-    input  logic [63:0] B,
+module booth_radix4_pp #(
+    parameter int OPERAND_WIDTH = 64
+) (
+    input  logic [OPERAND_WIDTH-1:0] A,
+    input  logic [OPERAND_WIDTH-1:0] B,
 
-    output logic [127:0] pp [0:32]
+    output logic [2*OPERAND_WIDTH-1:0] pp [0:OPERAND_WIDTH/2]
 );
 
     // --------------------------------------------------
     // Parameters
     // --------------------------------------------------
-    localparam int PP_WIDTH = 128;
-    localparam int NUM_PP   = 33;
+    localparam int PP_WIDTH    = 2 * OPERAND_WIDTH;
+    localparam int NUM_PP      = OPERAND_WIDTH / 2 + 1;
+    localparam int BOOTH_WIDTH = OPERAND_WIDTH + 2;
 
     // --------------------------------------------------
     // Internal signals
     // --------------------------------------------------
 
-    // Zero-extend unsigned A into a signed 66-bit value.
+    // Zero-extend unsigned A into a signed value with two extra bits.
     // This accommodates +2A and -2A safely.
-    logic signed [65:0] a_ext;
+    logic signed [BOOTH_WIDTH-1:0] a_ext;
 
     // Selected Booth multiple: 0, +A, -A, +2A, -2A
-    logic signed [65:0] booth_value;
+    logic signed [BOOTH_WIDTH-1:0] booth_value;
 
     // Sign-extended and shifted partial product
-    logic signed [127:0] pp_temp;
+    logic signed [PP_WIDTH-1:0] pp_temp;
 
     // Booth recoding window
     logic [2:0] booth_bits;
@@ -49,17 +52,14 @@ module booth_radix4_pp (
             // ------------------------------------------
             //
             // Group 0: {B[1], B[0], 0}
-            // Groups 1-31: {B[2i+1], B[2i], B[2i-1]}
-            // Group 32: {0, 0, B[63]}
-            //
-            // The additional top group makes unsigned
-            // multiplication correct for B[63] = 1.
+            // Interior groups: {B[2i+1], B[2i], B[2i-1]}
+            // The extra top group corrects the unsigned weight of the MSB.
 
             if (i == 0) begin
                 booth_bits = {B[1:0], 1'b0};
             end
-            else if (i == 32) begin
-                booth_bits = {2'b00, B[63]};
+            else if (i == NUM_PP - 1) begin
+                booth_bits = {2'b00, B[OPERAND_WIDTH-1]};
             end
             else begin
                 booth_bits = {
@@ -102,11 +102,11 @@ module booth_radix4_pp (
             endcase
 
             // ------------------------------------------
-            // Step 3: Sign-extend to 128 bits
+            // Step 3: Sign-extend to the product width
             // ------------------------------------------
 
             pp_temp = {
-                {62{booth_value[65]}},
+                {(PP_WIDTH-BOOTH_WIDTH){booth_value[BOOTH_WIDTH-1]}},
                 booth_value
             };
 

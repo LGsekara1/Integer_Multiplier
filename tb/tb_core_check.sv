@@ -3,6 +3,8 @@
 
 module tb_core_check;
 
+    localparam int CORE_WIDTH = 64;
+
     logic [63:0]  A, B;
     logic [127:0] C;
     logic [127:0] expected;
@@ -17,24 +19,24 @@ module tb_core_check;
 
     `ifdef ARCH_1
         localparam integer ARCH_ID = 1;
-        multiplier_A1 dut (.A(A), .B(B), .C(C));
+        multiplier_A1 #(.OPERAND_WIDTH(CORE_WIDTH)) dut (.A(A), .B(B), .C(C));
 
     `elsif ARCH_2
         localparam integer ARCH_ID = 2;
-        multiplier_A2 dut (.A(A), .B(B), .C(C));
+        multiplier_A2 #(.OPERAND_WIDTH(CORE_WIDTH)) dut (.A(A), .B(B), .C(C));
 
     `elsif ARCH_3
         localparam integer ARCH_ID = 3;
-        multiplier_A3 dut (.A(A), .B(B), .C(C));
+        multiplier_A3 #(.OPERAND_WIDTH(CORE_WIDTH)) dut (.A(A), .B(B), .C(C));
 
     `elsif ARCH_4
         localparam integer ARCH_ID = 4;
-        multiplier_A4 dut (.A(A), .B(B), .C(C));
+        multiplier_A4 #(.OPERAND_WIDTH(CORE_WIDTH)) dut (.A(A), .B(B), .C(C));
 
     `else
-        // Default architecture
-        localparam integer ARCH_ID = 2;
-        multiplier_A1 dut (.A(A), .B(B), .C(C));
+        // Match the top level when no architecture macro is selected.
+        localparam integer ARCH_ID = 1;
+        multiplier_A1 #(.OPERAND_WIDTH(CORE_WIDTH)) dut (.A(A), .B(B), .C(C));
 
     `endif
 
@@ -125,6 +127,16 @@ module tb_core_check;
             chk(64'hFFFF_FFFF_FFFF_FFFF, 64'h1 << i);
         end
 
+        // Zero-extended input limits for the narrower UART modes.
+        for (int width = 8; width < CORE_WIDTH; width *= 2) begin
+            logic [63:0] max_operand, high_bit;
+            max_operand = {64{1'b1}} >> (CORE_WIDTH - width);
+            high_bit = 64'd1 << (width - 1);
+            chk(max_operand, max_operand);
+            chk(max_operand, high_bit);
+            chk(high_bit, max_operand);
+        end
+
         // Test 3: Pseudo-random inputs
         for (i = 0; i < 300; i = i + 1) begin
             rng = nxt(rng);
@@ -143,7 +155,7 @@ module tb_core_check;
             $display("CORE A%0d PASS (%0d tests)",
                      ARCH_ID, tests);
         else
-            $display("CORE A%0d FAIL (%0d of %0d)",
+            $fatal(1, "CORE A%0d FAIL (%0d of %0d)",
                      ARCH_ID, errors, tests);
 
         $display("========================================");

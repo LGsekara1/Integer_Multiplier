@@ -1,14 +1,27 @@
 
-module wallace_reduction (
-    input  logic [127:0] pp [0:32],
+module wallace_reduction #(
+    parameter int WIDTH = 128,
+    parameter int NUM_PP = 33
+) (
+    input  logic [WIDTH-1:0] pp [0:NUM_PP-1],
 
-    output logic [127:0] row_sum,
-    output logic [127:0] row_carry
+    output logic [WIDTH-1:0] row_sum,
+    output logic [WIDTH-1:0] row_carry
 );
 
-    localparam int NUM_PP = 33;
-    localparam int WIDTH  = 128;
-    localparam int STAGES = 8;
+    function automatic integer next_row_count(input integer rows);
+        next_row_count = (rows / 3) * 2 + (rows % 3);
+    endfunction
+
+    function automatic integer count_stages(input integer rows);
+        count_stages = 0;
+        while (rows > 2) begin
+            rows = next_row_count(rows);
+            count_stages = count_stages + 1;
+        end
+    endfunction
+
+    localparam int STAGES = count_stages(NUM_PP);
 
     // Number of active rows after each reduction stage.
     function automatic integer rows_at_stage(input integer stage_num);
@@ -18,7 +31,7 @@ module wallace_reduction (
             n = NUM_PP;
 
             for (s = 0; s < stage_num; s = s + 1) begin
-                n = (n / 3) * 2 + (n % 3);
+                n = next_row_count(n);
             end
 
             rows_at_stage = n;
